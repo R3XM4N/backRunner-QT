@@ -34,7 +34,7 @@ inline int initialize(){
     int fd = socket(AF_UNIX, SOCK_STREAM, 0);
     int rs = connect(fd, (sockaddr*)&addr, sizeof(addr));
     if (rs == -1) {
-        std::cerr << "Something exploded. Cool. This shouldn't happen, can you guess that?"; // Yea in normal use should never trigger but add a cerr if hell happens it shows up something even if stupid
+        std::cerr << "Socket failed to create start the background process first before running this app\n"; // Yea in normal use should never trigger but add a cerr if hell happens it shows up something even if stupid
         std::exit(EXIT_FAILURE); // my guess is this would break Qt but for more info check comment above ^^^^^ if your IDE doesn't wrap it of course
     }
     return fd;
